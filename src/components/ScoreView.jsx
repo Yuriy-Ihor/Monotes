@@ -69,19 +69,20 @@ const ScoreView = forwardRef(function ScoreView(
         paddingleft: 8,
         paddingright: 8,
         selectionColor: '#c0392b',
+        foregroundColor: 'currentColor',
         clickListener: (abcElem) => {
           if (onClickRef.current && abcElem && abcElem.el_type === 'note') onClickRef.current(abcElem);
         },
         format: narrow ? {
-          titlefont: '"Georgia" 15 bold',
-          subtitlefont: '"Georgia" 12 italic',
-          vocalfont: '"Georgia" 13',
-          composerfont: '"Georgia" 9 italic',
+          titlefont: '"Cormorant Garamond" 16 bold',
+          subtitlefont: '"Raleway" 11',
+          vocalfont: '"Cormorant Garamond" 15',
+          composerfont: '"Raleway" 9 italic',
         } : {
-          titlefont: '"Georgia" 20 bold',
-          subtitlefont: '"Georgia" 15 italic',
-          vocalfont: '"Georgia" 13',
-          composerfont: '"Georgia" 12 italic',
+          titlefont: '"Cormorant Garamond" 32 bold',
+          subtitlefont: '"Raleway" 13',
+          vocalfont: '"Cormorant Garamond" 16',
+          composerfont: '"Raleway" 11 italic',
         },
       });
     } catch (e) {

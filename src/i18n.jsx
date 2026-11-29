@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useCallback } from 'react';
 const dict = {
   uk: {
     appName: 'Monotes',
+    tagline: 'церковний спів',
     library: 'Бібліотека',
     search: 'Пошук мелодії',
     editor: 'Редактор',
@@ -82,6 +83,7 @@ const dict = {
   },
   en: {
     appName: 'Monotes',
+    tagline: 'church chant',
     library: 'Library',
     search: 'Melody search',
     editor: 'Editor',

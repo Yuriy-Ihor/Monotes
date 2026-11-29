@@ -5,6 +5,7 @@ import SongPage from './pages/SongPage.jsx';
 import EditorPage from './pages/EditorPage.jsx';
 import SearchPage from './pages/SearchPage.jsx';
 import HelpPage from './pages/HelpPage.jsx';
+import Waves from './components/Waves.jsx';
 
 export function navigate(path) {
   window.location.hash = path;
@@ -48,10 +49,11 @@ export default function App() {
 
   return (
     <div className="app">
+      <Waves />
       <header className="topbar">
         <a href="#/" className="brand">
-          <img src="./icon.svg" alt="" width="28" height="28" />
-          <span>{t('appName')}</span>
+          <span className="brand-name">{t('appName')}</span>
+          <span className="brand-tag">{t('tagline')}</span>
         </a>
         <nav className="tabs">
           {tab('', '/', t('library'))}

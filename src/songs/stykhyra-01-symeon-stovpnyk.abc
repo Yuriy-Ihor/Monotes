@@ -2,19 +2,25 @@ X:1
 T:Стихира преподобному Симеону Стовпнику
 T:Глас 6
 G:Стихири
-M:none
+M:(C)
 L:1/4
 Q:1/4=110
 K:Bb
 G2 d2 d2 d2 d2 [|] d2 e f c d c B A B c2 d e [|] f g f e d e f2 e d c B c4 B4
-w: Бо- жест- вен- на- я бла- го- _ дать _ _ _ _ _ _ _ _ о- _ _ _ сѣ- _ _ _ _ _ _ ня- єт
-d e f2 e2 [|] e f e d [|] c d e2 d4 [|] d2 B c d c e d [|] c B c2 B2 A B c4
-w: ра- _ _ ку мо- _ щей _ тво- _ _ іх о- свя- _ щен- _ не _ Сі- _ ме- о- _ _ не
-c4 d2 c2 [|] d2 e2 f4 [|] e2 [|] d2 e2 [|] f2 e4 [|] f2 f2 [|] e f g2 [|] f2 f e [|] d e f2 e d c B c4 B4
-w: Тѣм _ _ же _ _ і во _ во- ню ми- ра чу- _ дес тво- їх _ при- _ тѣ- ка- _ _ _ ю- ще
-d e f2 e d [|] e f e d c d e2 d4 [|] e d c B c2 d2 c B c4
-w: не- _ ду- гом _ і- _ сцѣ- _ ле- _ ні- є по- _ чер- _ па- ю- _ _ щим
-A B [|] c2 c2 [|] B2 c d d2 c/ B/ c2 B c [|] d2 e d [|] c d e2 d4 [|] c B d2
+w: Бо- жест- вен- на- я бла- го- _ дать _ _ _ _ _ _ _ _ о- _ _ _ сі- _ _ _ _ _ _ ня- єт
+w: Bo- zhest- ven- na- ya bla- ho- _ dat' _ _ _ _ _ _ _ _ o- _ _ _ si- _ _ _ _ _ _ nia- yet
+[|] d e f2 e2 [|] e f e d [|] c d e2 d4 [|] d2 [|] B c d c e d [|] c B c2 B2 A B c4
+w: ра- _ _ ку мо- _ щей _ тво- _ _ іх о свя- _ щен- _ не _ Сі- _ ме- о- _ _ не
+w: ra- _ _ ku mo- _ shchei _ tvo- _ _ ikh o svia- _ shchen- _ ne _ Si- _ me- o- _ _ ne
+[|] c4 d2 c2 [|] d2 e2 f4 [|] e2 [|] d2 e2 [|] f2 e4 [|] f2 f2 [|] e f g2 [|] f2 f e [|] d e f2 e d c B c4 B4
+w: Тім _ _ же _ _ і во _ во- ню ми- ра чу- _ дес тво- іх _ при- _ ті- ка- _ _ _ ю- ще
+w: Tim _ _ zhe _ _ i vo _ vo- niu my- ra chu- _ des tvo- ikh _ pry- _ ti- ka- _ _ _ yu- shche
+[|] d e f2 e d [|] e f e d c d e2 d4 [|] e d c B c2 d2 c B c4
+w: не- _ ду- гом _ і- _ сці- _ ле- _ ні- є по- _ чер- _ па- ю- _ _ щим
+w: ne- _ du- hom _ i- _ stsi- _ le- _ ni- ye po- _ cher- _ pa- yu- _ _ shchym
+[|] A B [|] c2 c2 [|] B2 c d d2 c/ B/ c2 B c [|] d2 e d [|] c d e2 d4 [|] c B d2
 w: но _ от- че пре- по- _ до- _ _ бне _ _ Хри- ста _ Бо- _ _ га мо- _ ли
-c d d c [|] c d e d c d2 e [|] c2 B2 c4 |]
+w: no _ ot- che pre- po- _ do- _ _ bne _ _ Khry- sta _ Bo- _ _ ha mo- _ ly
+[|] c d d c [|] c d e d c d2 e [|] c2 B2 c4 |]
 w: о _ _ _ ду- _ _ _ шах _ _ на- _ ших.
+w: o _ _ _ du- _ _ _ shakh _ _ na- _ shykh.

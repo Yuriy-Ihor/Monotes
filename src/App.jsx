@@ -5,6 +5,8 @@ import SongPage from './pages/SongPage.jsx';
 import EditorPage from './pages/EditorPage.jsx';
 import SearchPage from './pages/SearchPage.jsx';
 import HelpPage from './pages/HelpPage.jsx';
+import HistoryPage from './pages/HistoryPage.jsx';
+import { DEV } from './env.js';
 import Waves from './components/Waves.jsx';
 
 export function navigate(path) {
@@ -34,13 +36,15 @@ function useRoute() {
 export default function App() {
   const { t, lang, setLang } = useLang();
   const { parts, query } = useRoute();
-  const page = parts[0] || '';
+  // Editing tools exist only in the dev build; public links to them fall back to the library.
+  const page = !DEV && (parts[0] === 'edit' || parts[0] === 'help') ? '' : parts[0] || '';
 
   let content;
   if (page === 'song') content = <SongPage key={parts[1]} id={parts[1]} query={query} />;
   else if (page === 'edit') content = <EditorPage key={parts[1] || 'new'} id={parts[1]} />;
   else if (page === 'search') content = <SearchPage query={query} />;
   else if (page === 'help') content = <HelpPage />;
+  else if (page === 'history') content = <HistoryPage />;
   else content = <LibraryPage />;
 
   const tab = (name, href, label) => (
@@ -49,17 +53,16 @@ export default function App() {
 
   return (
     <div className="app">
-      <Waves />
       <header className="topbar">
         <a href="#/" className="brand">
           <span className="brand-name">{t('appName')}</span>
-          <span className="brand-tag">{t('tagline')}</span>
         </a>
         <nav className="tabs">
           {tab('', '/', t('library'))}
           {tab('search', '/search', t('search'))}
-          {tab('edit', '/edit', t('editor'))}
-          {tab('help', '/help', t('help'))}
+          {tab('history', '/history', t('history'))}
+          {DEV && tab('edit', '/edit', t('editor'))}
+          {DEV && tab('help', '/help', t('help'))}
         </nav>
         <button
           type="button"
@@ -70,6 +73,7 @@ export default function App() {
           {lang === 'uk' ? 'EN' : 'УКР'}
         </button>
       </header>
+      <Waves />
       <main className="content">{content}</main>
     </div>
   );

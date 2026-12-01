@@ -1,6 +1,6 @@
 {
-  "name": "Monotes",
-  "short_name": "Monotes",
+  "name": "Київська нота: сакральна монодія",
+  "short_name": "Київська нота",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#d6d9e0",

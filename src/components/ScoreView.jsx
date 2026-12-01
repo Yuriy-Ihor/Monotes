@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import abcjs from 'abcjs';
+import { hasParenMeter, isChant, renderableAbc } from '../abcUtils.js';
 
 /** Map startChar -> SVG elements for every note/rest in a rendered tune. */
 function buildCharMap(visualObj) {
@@ -17,6 +18,33 @@ function buildCharMap(visualObj) {
     }
   }
   return map;
+}
+
+/** Draw "(C)" in the gap that renderableAbc() leaves at the start of the first staff. */
+function drawParenMeter(root) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = root.querySelector('svg');
+  const key = root.querySelector('.abcjs-key-signature') || root.querySelector('.abcjs-clef');
+  const note = root.querySelector('.abcjs-note');
+  const staff = root.querySelector('.abcjs-staff');
+  if (!svg || !key || !note || !staff) return;
+  let k, n, st;
+  try { k = key.getBBox(); n = note.getBBox(); st = staff.getBBox(); } catch (e) { return; }
+  const size = st.height * 0.8;
+  const x = k.x + k.width + (n.x - k.x - k.width) * 0.52;
+  const t = document.createElementNS(NS, 'text');
+  t.textContent = '(C)';
+  t.setAttribute('font-weight', 'normal');
+  t.setAttribute('stroke', 'none'); // the score's <svg> strokes everything by default, which looks bold
+  t.setAttribute('x', x);
+  t.setAttribute('y', st.y + st.height / 2 + size * 0.35);
+  t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('font-size', size);
+  t.setAttribute('font-family', 'Georgia, "Times New Roman", serif');
+  t.setAttribute('fill', 'currentColor');
+  t.setAttribute('class', 'paren-meter');
+  t.setAttribute('aria-hidden', 'true');
+  (staff.parentNode || svg).appendChild(t);
 }
 
 /**
@@ -56,15 +84,17 @@ const ScoreView = forwardRef(function ScoreView(
       // Lay the music out for the available width; 'resize' then scales the SVG to fit exactly.
       const staffwidth = Math.max(240, width / scale - 40);
       const narrow = staffwidth < 500;
-      [visualObj] = abcjs.renderAbc(paperRef.current, abc, {
+      [visualObj] = abcjs.renderAbc(paperRef.current, renderableAbc(abc), {
         add_classes: true,
         responsive: 'resize',
         staffwidth,
         visualTranspose: transpose,
         // Unmetered chant uses invisible bars between words, so "measures" are single words
         // with long melismas: give them more room than metered hymns.
-        wrap: /^M:\s*none/m.test(abc)
-          ? { minSpacing: 2.2, maxSpacing: 3.4, preferredMeasuresPerLine: staffwidth < 420 ? 3 : staffwidth < 700 ? 5 : 8 }
+        wrap: isChant(abc)
+          ? (staffwidth < 420
+            ? { minSpacing: 1.6, maxSpacing: 3.2, preferredMeasuresPerLine: 4 }
+            : { minSpacing: 2.2, maxSpacing: 3.4, preferredMeasuresPerLine: staffwidth < 700 ? 5 : 8 })
           : { minSpacing: 1.1, maxSpacing: 2.6, preferredMeasuresPerLine: staffwidth < 420 ? 2 : staffwidth < 700 ? 3 : 4 },
         paddingleft: 8,
         paddingright: 8,
@@ -74,7 +104,7 @@ const ScoreView = forwardRef(function ScoreView(
           if (onClickRef.current && abcElem && abcElem.el_type === 'note') onClickRef.current(abcElem);
         },
         format: narrow ? {
-          titlefont: '"Cormorant Garamond" 16 bold',
+          titlefont: '"Cormorant Garamond" 14 bold',
           subtitlefont: '"Raleway" 11',
           vocalfont: '"Cormorant Garamond" 15',
           composerfont: '"Raleway" 9 italic',
@@ -89,6 +119,13 @@ const ScoreView = forwardRef(function ScoreView(
       console.error(e);
       return;
     }
+    // Transliterated lyrics (a second w: line in Latin script) are set smaller and in italics
+    // under the Cyrillic; songs with Cyrillic only are unaffected.
+    paperRef.current.querySelectorAll('.abcjs-lyric tspan').forEach((ts) => {
+      const txt = ts.textContent || '';
+      if (/[A-Za-z]/.test(txt) && !/[\u0400-\u04FF]/.test(txt)) ts.classList.add('lyric-latin');
+    });
+    if (hasParenMeter(abc)) drawParenMeter(paperRef.current);
     charMap.current = visualObj ? buildCharMap(visualObj) : new Map();
     playing.current = [];
     if (onRenderRef.current) onRenderRef.current(visualObj);

@@ -1,9 +1,17 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 const dict = {
   uk: {
-    appName: 'Monotes',
-    tagline: 'церковний спів',
+    appName: 'Київська нота: сакральна монодія',
+    history: 'Історична довідка',
+    showOriginal: 'Показати оригінал',
+    originalTitle: 'Оригінал рукопису',
+    close: 'Закрити',
+    prevPage: 'Попередня сторінка',
+    nextPage: 'Наступна сторінка',
+    zoomIn: 'Збільшити',
+    zoomOut: 'Зменшити',
+    fit: 'Вмістити',
     library: 'Бібліотека',
     search: 'Пошук мелодії',
     editor: 'Редактор',
@@ -13,7 +21,7 @@ const dict = {
     builtIn: 'Бібліотека',
     mySongs: 'Мої пісні',
     noSongs: 'Нічого не знайдено',
-    newSong: 'Нова пісня',
+    newSong: 'Новий піснеспів',
     play: 'Грати',
     pause: 'Пауза',
     stop: 'Стоп',
@@ -82,8 +90,16 @@ const dict = {
     samples: 'Приклади',
   },
   en: {
-    appName: 'Monotes',
-    tagline: 'church chant',
+    appName: 'Kyivan Note: Sacred Monody',
+    history: 'Historical background',
+    showOriginal: 'Show original',
+    originalTitle: 'Original manuscript',
+    close: 'Close',
+    prevPage: 'Previous page',
+    nextPage: 'Next page',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fit: 'Fit',
     library: 'Library',
     search: 'Melody search',
     editor: 'Editor',
@@ -93,7 +109,7 @@ const dict = {
     builtIn: 'Library',
     mySongs: 'My songs',
     noSongs: 'Nothing found',
-    newSong: 'New song',
+    newSong: 'New chant',
     play: 'Play',
     pause: 'Pause',
     stop: 'Stop',
@@ -180,6 +196,10 @@ export function LangProvider({ children }) {
     try { localStorage.setItem('monotes.lang', l); } catch (e) { /* ignore */ }
     document.documentElement.lang = l;
   }, []);
+  useEffect(() => {
+    document.title = dict[lang].appName;
+    document.documentElement.lang = lang;
+  }, [lang]);
   const t = useCallback((key) => dict[lang][key] ?? dict.en[key] ?? key, [lang]);
   return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
 }

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { useLibrary } from '../library.js';
+import { DEV } from '../env.js';
 
 function normalize(s) {
   return (s || '').toLowerCase().replace(/[’'ʼ`]/g, '').normalize('NFC');
@@ -35,7 +36,7 @@ export default function LibraryPage() {
             <span className="song-title">{s.title}</span>
             {s.subtitle && <span className="song-sub">{s.subtitle}</span>}
             <span className="song-meta">
-              {[s.category, s.key && `${t('key')}: ${s.key}`, s.meter].filter(Boolean).join(' · ')}
+              {[s.category, s.key && `${t('key')}: ${s.key}`, s.meter !== 'none' && s.meter].filter(Boolean).join(' · ')}
             </span>
           </a>
         </li>
@@ -53,7 +54,7 @@ export default function LibraryPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <a href="#/edit" className="btn primary">+ {t('newSong')}</a>
+        {DEV && <a href="#/edit" className="btn primary">+ {t('newSong')}</a>}
       </div>
       {categories.length > 0 && (
         <div className="chips">

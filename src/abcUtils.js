@@ -2,6 +2,42 @@ import abcjs from 'abcjs';
 
 // ---------- Header fields ----------
 
+// Chant books mark the free, unbarred rhythm with a common-time sign in parentheses: M:(C).
+// abcjs has no such meter (and drops time signatures when it wraps lines), so for abcjs the
+// header becomes "M:" and the first music line starts with spacers ("y y") that leave room
+// where ScoreView draws "(C)". Both edits are 3 characters, so every note keeps its position
+// in the text (selections, search links and the editor rely on that).
+const PAREN_METER = /^M:[ \t]*\(C\|?\)/m;
+
+export function hasParenMeter(abc) {
+  return PAREN_METER.test(abc);
+}
+
+export function renderableAbc(abc) {
+  const m = abc.match(PAREN_METER);
+  if (!m) return abc;
+  const freed = m[0].length - 2; // "M:" stays
+  let out = abc.slice(0, m.index) + 'M:' + abc.slice(m.index + m[0].length);
+  // First music line: after K:, skipping header/field lines and comments.
+  const k = out.search(/^K:.*$/m);
+  if (k < 0) return out;
+  let pos = out.indexOf('\n', k);
+  if (pos < 0) return out;
+  pos += 1;
+  while (pos < out.length && /^(?:[A-Za-z]:|%)/.test(out.slice(pos, pos + 2))) {
+    const nl = out.indexOf('\n', pos);
+    if (nl < 0) return out;
+    pos = nl + 1;
+  }
+  const spacer = freed >= 3 ? 'y y' + ' '.repeat(freed - 3) : 'y'.padEnd(freed, ' ');
+  return out.slice(0, pos) + spacer + out.slice(pos);
+}
+
+/** Unmetered chant: M:none or M:(C) — bars between words are invisible, measures are long. */
+export function isChant(abc) {
+  return /^M:[ \t]*none/m.test(abc) || hasParenMeter(abc);
+}
+
 export function getField(abc, letter) {
   const re = new RegExp(`^${letter}:[ \\t]*(.*)$`, 'm');
   const m = abc.match(re);
@@ -165,7 +201,7 @@ export function durationSuffix(len, unit) {
 export function extractVoices(abc) {
   let tune;
   try {
-    tune = abcjs.parseOnly(abc)[0];
+    tune = abcjs.parseOnly(renderableAbc(abc))[0];
   } catch (e) {
     return [];
   }

@@ -1,8 +1,13 @@
 import { useSyncExternalStore } from 'react';
 import { songMeta } from './abcUtils.js';
+import { DEV } from './env.js';
 
 // Built-in songs: every .abc file in src/songs is bundled into the app.
 const rawFiles = import.meta.glob('./songs/*.abc', { as: 'raw' });
+
+// Photos of the original manuscript: src/originals/<song file name>/<page images>,
+// e.g. src/originals/stykhyra-01-symeon-stovpnyk/01.jpg. Shown in page-name order.
+const originalFiles = import.meta.glob('./originals/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}');
 
 const STORAGE_KEY = 'monotes.userSongs';
 
@@ -16,7 +21,8 @@ function loadUserSongs() {
 }
 
 let builtIn = [];
-let userSongs = loadUserSongs();
+// Songs written in the browser exist only in the dev build.
+let userSongs = DEV ? loadUserSongs() : [];
 let snapshot = null;
 const listeners = new Set();
 
@@ -32,8 +38,18 @@ async function loadBuiltIn() {
       const raw = typeof load === 'function' ? await load() : load;
       // Files checked out with CRLF on Windows.
       const abc = raw.replace(/\r\n?/g, '\n');
-      const id = 'b-' + path.split('/').pop().replace(/\.abc$/, '');
-      return { id, abc, builtIn: true };
+      const name = path.split('/').pop().replace(/\.abc$/, '');
+      const id = 'b-' + name;
+      const originals = await Promise.all(
+        Object.keys(originalFiles)
+          .filter((p) => p.split('/')[2] === name)
+          .sort()
+          .map(async (p) => {
+            const mod = await originalFiles[p]();
+            return typeof mod === 'string' ? mod : mod.default;
+          }),
+      );
+      return { id, abc, builtIn: true, originals };
     }),
   );
   builtIn = entries;

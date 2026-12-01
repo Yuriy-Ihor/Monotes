@@ -5,6 +5,8 @@ import ScoreView from '../components/ScoreView.jsx';
 import PlayerBar from '../components/PlayerBar.jsx';
 import { melodyFrom } from '../patternSearch.js';
 import { navigate } from '../App.jsx';
+import { DEV } from '../env.js';
+import OriginalViewer from '../components/OriginalViewer.jsx';
 
 export default function SongPage({ id, query }) {
   const { t } = useLang();
@@ -14,6 +16,7 @@ export default function SongPage({ id, query }) {
   const [visualObj, setVisualObj] = useState(null);
   const [transpose, setTranspose] = useState(0);
   const [scale, setScale] = useState(() => (window.innerWidth < 600 ? 0.9 : 1.1));
+  const [showOriginal, setShowOriginal] = useState(false);
 
   const marked = useMemo(
     () => (query.get('hl') ? query.get('hl').split(',').map(Number) : []),
@@ -53,10 +56,16 @@ export default function SongPage({ id, query }) {
           <button type="button" className="btn small" onClick={() => setScale((s) => Math.max(0.6, +(s - 0.1).toFixed(1)))}>A−</button>
           <button type="button" className="btn small" onClick={() => setScale((s) => Math.min(2, +(s + 0.1).toFixed(1)))}>A+</button>
         </span>
-        {song.builtIn
+        {song.originals?.length > 0 && (
+          <button type="button" className="btn" onClick={() => setShowOriginal(true)}>{t('showOriginal')}</button>
+        )}
+        {DEV && (song.builtIn
           ? <button type="button" className="btn" onClick={copyToMine}>{t('copyToMine')}</button>
-          : <a className="btn" href={`#/edit/${encodeURIComponent(song.id)}`}>{t('edit')}</a>}
+          : <a className="btn" href={`#/edit/${encodeURIComponent(song.id)}`}>{t('edit')}</a>)}
       </div>
+      {showOriginal && (
+        <OriginalViewer images={song.originals} title={song.title} onClose={() => setShowOriginal(false)} />
+      )}
 
       <ScoreView
         ref={scoreRef}
